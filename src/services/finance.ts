@@ -150,7 +150,8 @@ export async function getPatrimonioData() {
 export async function getBalanceData() {
   const { data: movimientos } = await supabase
     .from("Movimientos")
-    .select("importe, tipo, categoria_id");
+    .select("importe, tipo, categoria_id")
+    .neq("categoria_id", "Deuda");
 
   const listaMovimientos = movimientos || [];
 
