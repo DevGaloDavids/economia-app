@@ -62,11 +62,11 @@ export const POST: APIRoute = async ({ request }) => {
 
     if (errGastosFijos) throw new Error(`Error en GastosFijos: ${errGastosFijos.message}`);
 
-    // 4. INGRESO EN CUENTAS -> Revolut C.P. (Acumulando saldo)
+    // 4. INGRESO EN CUENTAS -> Revolut (Acumulando saldo)
     const { data: ultimoRevolut, error: errUltimo } = await supabase
       .from('Cuentas')
       .select('importe')
-      .eq('cuenta_id', 'Revolut C.P.')
+      .eq('cuenta_id', 'Revolut')
       .order('fecha', { ascending: false })
       .limit(1);
 
@@ -82,10 +82,10 @@ export const POST: APIRoute = async ({ request }) => {
         importe: nuevoSaldoRevolut,
         fecha: fechaHoy,
         tipo: 'Ingreso',
-        cuenta_id: 'Revolut C.P.'
+        cuenta_id: 'Revolut'
       });
 
-    if (errRevolut) throw new Error(`Error en Revolut C.P.: ${errRevolut.message}`);
+    if (errRevolut) throw new Error(`Error en Revolut: ${errRevolut.message}`);
 
     return new Response(JSON.stringify({ success: true, message: 'Reparto completado con éxito' }), {
       status: 200,

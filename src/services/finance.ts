@@ -2,10 +2,9 @@ import { supabase } from "../lib/supabase";
 import { formatYearMonth, formatShortMonth } from "../utils/formatters";
 
 // CONFIGURACIONES FIJAS
-const CUENTAS_ULTIMO_SALDO = ["Revolut C.P.", "Revolut C.R.", "Axa"];
+const CUENTAS_ULTIMO_SALDO = ["Revolut", "Axa"];
 const ORDEN_CUENTAS = [
-  "Revolut C.P.",
-  "Revolut C.R.",
+  "Revolut",
   "Efectivo",
   "Pulse",
   "Trade",
@@ -55,6 +54,7 @@ export async function getPatrimonioData() {
     supabase
       .from("Cuentas")
       .select("cuenta_id, importe, fecha, tipo")
+      .neq("cuenta_id", "Revolut C.R.")
       .order("fecha", { ascending: false })
       .order("created_at", { ascending: false }),
     supabase
@@ -66,7 +66,7 @@ export async function getPatrimonioData() {
     supabase
       .from("Movimientos")
       .select("importe, subcategoria_id")
-      .eq("tipo", "Ingreso")
+      .eq("tipo", "Gasto")
       .eq("categoria_id", "Deuda"),
   ]);
 
@@ -133,15 +133,18 @@ export async function getPatrimonioData() {
     (acc, saldo) => acc + saldo,
     0
   );
-  const deudaPendienteTotal = calcularDeudasPendientes(
-    registrosDeudas || [],
-  ).reduce((total, deuda) => total + deuda.deudaPendiente, 0);
+  const listaDeudasDesglose = calcularDeudasPendientes(registrosDeudas || []);
+  const deudaPendienteTotal = listaDeudasDesglose.reduce(
+    (total, deuda) => total + deuda.deudaPendiente,
+    0,
+  );
 
   return {
     patrimonioTotal:
       patrimonioCuentas + patrimonioInversiones - deudaPendienteTotal,
     listaCuentasDesglose,
     listaInversionesDesglose,
+    listaDeudasDesglose,
     deudaPendienteTotal,
   };
 }

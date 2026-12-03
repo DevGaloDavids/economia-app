@@ -12,7 +12,7 @@ export interface ConfiguracionCartera {
 
 export const configuracionCarteras: ConfiguracionCartera[] = [
   {
-    nombre: "Revolut C.P.",
+    nombre: "Revolut",
     icono: "💳",
     gradientClass:
       "from-purple-950/50 via-slate-900 to-slate-900 border-purple-800/40",
@@ -22,18 +22,6 @@ export const configuracionCarteras: ConfiguracionCartera[] = [
     strokeColor: "#c084fc",
     stopColor: "#a855f7",
     gradId: "purpleGrad",
-  },
-  {
-    nombre: "Revolut C.R.",
-    icono: "👑",
-    gradientClass:
-      "from-amber-950/40 via-slate-900 to-slate-900 border-amber-600/30",
-    glowClass: "bg-amber-500/15",
-    textClass: "text-amber-400",
-    badgeClass: "bg-amber-500/15 text-amber-300 border-amber-500/30",
-    strokeColor: "#fbbf24",
-    stopColor: "#f59e0b",
-    gradId: "amberGrad",
   },
   {
     nombre: "Efectivo",

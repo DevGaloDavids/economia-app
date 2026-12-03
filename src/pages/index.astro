@@ -14,6 +14,7 @@ const {
   patrimonioTotal,
   listaCuentasDesglose,
   listaInversionesDesglose,
+  listaDeudasDesglose,
 } = await getPatrimonioData();
 const { balanceTotalFinal, disponibleCompras } = await getBalanceData();
 const gastosPendientes = await getGastosPendientesData();
@@ -65,7 +66,7 @@ const { restanteTransporte } = await getTransporteData();
         {formatEuros(patrimonioTotal)}
       </div>
       <p class="text-xs text-slate-400">
-        Total acumulado en tus cuentas e inversiones
+        Patrimonio neto de tus cuentas, inversiones y deudas
       </p>
     </div>
 
@@ -96,7 +97,7 @@ const { restanteTransporte } = await getTransporteData();
       }
     </div>
 
-    <div class="space-y-2.5 pt-4 border-t border-purple-900/40">
+    <div class="space-y-2.5 pt-4 pb-4 border-t border-purple-900/40">
       <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
         Inversiones
       </p>
@@ -118,6 +119,32 @@ const { restanteTransporte } = await getTransporteData();
           ))
         ) : (
           <p class="text-xs text-slate-500">Sin inversiones registradas</p>
+        )
+      }
+    </div>
+
+    <div class="space-y-2.5 pt-4 border-t border-purple-900/40">
+      <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+        Deudas
+      </p>
+      {
+        listaDeudasDesglose.length > 0 ? (
+          listaDeudasDesglose.map((deuda) => (
+            <div class="flex justify-between items-center text-sm">
+              <div class="flex items-center gap-2">
+                <span class="text-xs">🏍️</span>
+                <span class="text-slate-300 font-medium">{deuda.subcategoria}</span>
+              </div>
+              <span
+                class="monto-privado font-semibold text-rose-400 font-mono"
+                data-valor={formatEuros(-deuda.deudaPendiente)}
+              >
+                {formatEuros(-deuda.deudaPendiente)}
+              </span>
+            </div>
+          ))
+        ) : (
+          <p class="text-xs text-slate-500">Sin deudas registradas</p>
         )
       }
     </div>
